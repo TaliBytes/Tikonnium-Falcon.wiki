@@ -14,6 +14,8 @@ C may have helped resolve this issue; it's faster with less overhead than Python
 
 I used a Raspberry Pi Pico 2 W for this project. Like aforementioned, I pushed this little chip to its limit. I very likely wouldn't have been able to use the camera at all, given the resource management issues. Additionally, the only way to use the camera I purchased for the Pico would have been very difficult and certainly not a good solution. A better solution would have been something like an ESP32 with an integrated camera or camera-jack. Given that ESP32's are generally more powerful and would have allowed a camera, it may have been the better computer to use for this project.
 
+This entire project is soldered and jumper-wire'd together. Eventually I would love to learn how to make PCB's so I could solder each component to one board and mount that board to the chassis. It would really finalize the prototype and give it a more professional aesthetic. Creating PCB's is something I intend to learn sooner rather than later, but it was also financially unavailable to me during this project.
+
 ## Final Thoughts
 
 Truthfully, I'm quite proud of this project. I had some exposure to hardware programming during college, but I mostly oriented my degree toward software. Despite this, I was able to find the necessary resources to build this project and bring it to life. I learned a lot, enjoyed the process, and I'm excited for more! 
