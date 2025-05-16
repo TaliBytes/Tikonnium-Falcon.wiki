@@ -1,0 +1,1 @@
+Currently in the process of writing... This will chronicle the project timeline, including photos, explanations of what I did and why, and what I would do differently next time.
