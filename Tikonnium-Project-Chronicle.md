@@ -1,3 +1,5 @@
+## Hardware
+
 The first step in this project was to determine exactly what I was working with. I began by opening up the robot to take a look at its circuits. 
 
 ![IMG_6041](https://github.com/user-attachments/assets/63c71c4a-9b46-423b-b8f8-c2e2db2c51c8)
@@ -33,6 +35,8 @@ At this point, I knew that it was necessary to integrate a new charging circuit 
 
 At this point, the battery power wire was protecting the circuit using a fuse, a switch was used to switch the common wire (ground to battery) with grounds between the "on" circuit and "off/charge" circuit, and a USB-C charge circuit was in place and programmed to the appropriate 16.8v. Everything is mounted to the chassis of the bot using electronics tape or glue. As such, I replace the top of the chassis over the electronics. As seen above, I planned ahead to fit the electronics in within the small footprint of the original dust/dirt collection area of the bot. This allows for a few things such as the ability to manipulate the electronics further with ease, the ability to keep the programming USB cable attached (it just fit around structural elements of the bot), and the ability to show the electronics to interested friends and family.
 
+## Software Issue Solved With I2C
+
 I began working extensively on the programming now that all of the critical electronics were in place. I always begin my projects with a config file. I usually store globally scoped key value pairs such as access keys, names, etc... Essentially, a list of constants that can be manipulated before the code runs. This project ended up using the name for a hosted wireless access point (wifi), password, and TCP port (locked to 80) in the config file, though that is not where it began. 
 
 The config file actually started with, yes, the name and password of an access point, but it was one that it would join instead. For example, hosting a hotspot on my phone that the Pico could connect to. This was a poor long term solution, but it enabled me to continue working on the rest of the code until a better solution was available to me. That better solution was in the form of an I2C display which arrived later in the project. 
@@ -45,6 +49,8 @@ I had a little trouble with the I2C display at first, simply because I was unfam
 ![IMG_6560](https://github.com/user-attachments/assets/162cdab9-4470-407c-baa7-2b32b3c52bdf)
 
 Upon power-on, the I2C shows a splash screen reading "Tikonnium Flacon" ... running updated code to now host a hotspot instead of join one, the Pico establishes its access point and starts listening for requests. Once this start up is finished, the I2C displays the WIFI name, its password, and the IP of the Pico so anyone can connect to it.
+
+## Microcontroller Software
 
 I'd like to share my thought process with my code here. The top of the main.py file imports necessary libraries and initializes (and sometimes sets) global variables. Next, the if __name__ == '__main__' conditional runs at the end of the file. First, the splash screen turns on, the getConfig() is called. getConfig() is a function I wrote and use frequently to read the config.config file and assign values to global variables. Once the config is loaded in, network library is used to establish a wireless access point. The I2C display then is updated to show the host, password, and website (IP) for a client device to connect to and control the bot through. Finally, an asynchronous server is started via the startServer() function.
 
@@ -59,6 +65,8 @@ getContent() determines the request path or application from the client. A blank
 executeCMD() uses the command and value to execute various functions. These various functions, such as tikoSetLeft() or tikoReverse() run hardware code to make the bot physically do something. Some of the buttons are placeholders on the controller, and instead of doing something they return a status message. The status message (blank by default) is passed back to getContent() and the message value is assigned to "content." This is ultimately returned to the client via the original AJAX request where the client adds it to the "statScreen" to display the message (unless it is blank). 
 
 Various commands are pre-programmed into the bot. These include stop, reverse, forward, turn left (90deg), turn right (90deg), set left (motor), and set right (motor). These commands use PWMToDecimal() and decimalToPWM() functions to convert between different values so the client portion of the application translates seamlessly to the actual hardware. 
+
+## Client/Controller Software
 
 The home.html page is the controller page. It is very simple. First, the entire background is a placeholder for a live camera feed (more in my reflection). Second, a stats "screen" is place in the bottom middle to display response information from the server when applicable. On the left and right side of the stats screen are the left hand and right hand side of the controls. Up sets Tiko to move forward, down to move in reverse, left turns 90deg left, right turns 90deg right, B full stops, and both sides have a throttle control for manual movement. Both the stats screen and controls are semi-transparent to allow the full camera view through.
 
