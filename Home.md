@@ -1,1 +1,3 @@
-Welcome to the Tikonnium-Falcon wiki!
+My parents use one of those little robot vacuums to keep their kitchen clean from everyday use. Their old one, a Tikom branded robot, recently began suffering from thinking it was stuck when, in reality, it was in the middle of the open floor. Because it could get "stuck" on nothing, my parents purchased a new vacuum bot. At the same time, Sam Meech-Ward published ["You Should Hack Your Roomba"](https://youtu.be/mTpkV7xZln0) on YouTube.
+
+Tiko, as the bot was affectionately named by my 3 year old, was slated for disposal. So, in light of the pending disposal, the inspiration from Mr Meech-Ward, and the adoration from my 3-year old (and let's be real, myself and the rest of my family too)... I had but one obvious choice: to gut the poor vacuum, provide updated electronics (except the existing wheel motors), and turn it into a (non-vacuuming) Millennium Falcon from Star Wars. Hence the name, "Tikonnium Falcon."
